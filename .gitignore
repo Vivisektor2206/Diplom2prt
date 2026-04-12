@@ -18,6 +18,17 @@ target/
 .allure/
 
 
+# Allure results (source data)
+target/allure-results/
+build/allure-results/
+allure-results/
+
+# Temporary Allure files
+allure-report/history/
+allure-report/*.tmp
+allure-report/tmp/
+
+
 ### Eclipse ###
 .apt_generated
 .classpath
