@@ -23,6 +23,11 @@ target/allure-results/
 build/allure-results/
 allure-results/
 
+# Allure report — ignore everything except index.html
+allure-report/*
+!allure-report/index.html
+
+
 # Temporary Allure files
 allure-report/history/
 allure-report/*.tmp
