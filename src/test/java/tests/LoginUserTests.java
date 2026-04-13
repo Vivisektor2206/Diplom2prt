@@ -1,11 +1,9 @@
 package tests;
 
-import api.clients.AuthClient;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import tests.base.ApiBaseTest;
-import utils.UserData;
 import model.User;
 
 import static org.apache.http.HttpStatus.*;
@@ -52,18 +50,21 @@ public class LoginUserTests extends ApiBaseTest {
     }
 
     @Test
-    @DisplayName("Неудачная авторизация без обязательных полей")
-    @Description("Нельзя авторизоваться, если не заполнено одно из обязательных полей")
-    public void cantLoginWithoutRequiredFields() {
-        // Без email
+    @DisplayName("Неудачная авторизация без email")
+    @Description("Нельзя авторизоваться, если не заполнен email")
+    public void cantLoginWithoutEmail() {
         User noEmailUser = new User(null, testUser.password, testUser.name);
         authClient.login(noEmailUser)
                 .then()
                 .statusCode(SC_UNAUTHORIZED)
                 .body("success", equalTo(false))
                 .body("message", equalTo("email or password are incorrect"));
+    }
 
-        // Без password
+    @Test
+    @DisplayName("Неудачная авторизация без пароля")
+    @Description("Нельзя авторизоваться, если не заполнен пароль")
+    public void cantLoginWithoutPassword() {
         User noPasswordUser = new User(testUser.email, null, testUser.name);
         authClient.login(noPasswordUser)
                 .then()

@@ -1,8 +1,11 @@
 package api.clients;
 
 import api.ApiClient;
+import io.qameta.allure.Step;
 import model.User;
 import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
 
 
 public class AuthClient extends ApiClient {
@@ -16,4 +19,17 @@ public class AuthClient extends ApiClient {
     public Response login(User user) {
         return post(LOGIN_ENDPOINT, user);
     }
+
+    @Step("Удаление пользователя")
+    public Response deleteUser(String accessToken) {
+        return given()
+                .log().all()
+                .header("Authorization", accessToken)
+                .when()
+                .delete(BASE_URL + "/api/auth/user")
+                .then()
+                .log().ifError()
+                .extract().response();
+    }
+
 }

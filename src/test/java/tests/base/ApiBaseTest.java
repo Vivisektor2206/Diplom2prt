@@ -7,7 +7,8 @@ import org.junit.After;
 import org.junit.Before;
 import io.restassured.response.Response;
 
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
+
 
 public class ApiBaseTest {
     protected AuthClient authClient = new AuthClient();
@@ -26,7 +27,8 @@ public class ApiBaseTest {
     @After
     public void tearDown() {
         if (accessToken != null) {
-            // Здесь можно добавить очистку — удаление пользователя или заказов
+            Response deleteResponse = authClient.deleteUser(accessToken);
+            deleteResponse.then().statusCode(SC_ACCEPTED);
         }
     }
 }

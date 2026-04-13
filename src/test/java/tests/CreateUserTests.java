@@ -31,11 +31,10 @@ public class CreateUserTests extends ApiBaseTest {
     @DisplayName("Попытка создать существующего пользователя")
     @Description("Нельзя создать пользователя с уже существующим email")
     public void cantCreateExistingUser() {
-        // Сначала создаём пользователя
-        authClient.register(testUser).then().statusCode(SC_CREATED);
+        User uniqueUser = UserData.getUniqueUser();
+        authClient.register(uniqueUser).then().statusCode(SC_OK);
 
-        // Пытаемся создать того же пользователя снова
-        authClient.register(testUser)
+        authClient.register(uniqueUser)
                 .then()
                 .statusCode(SC_FORBIDDEN)
                 .body("success", equalTo(false))
@@ -43,26 +42,33 @@ public class CreateUserTests extends ApiBaseTest {
     }
 
     @Test
-    @DisplayName("Создание пользователя без обязательных полей")
-    @Description("Нельзя создать пользователя, если не заполнено одно из обязательных полей")
-    public void cantCreateUserWithoutRequiredFields() {
-        // Тест без email
+    @DisplayName("Создание пользователя без email")
+    @Description("Нельзя создать пользователя, если не заполнен email")
+    public void cantCreateUserWithoutEmail() {
         User userWithoutEmail = UserData.getUserWithoutEmail();
         authClient.register(userWithoutEmail)
                 .then()
                 .statusCode(SC_FORBIDDEN)
                 .body("success", equalTo(false))
                 .body("message", equalTo("Email, password and name are required fields"));
+    }
 
-        // Тест без password
+    @Test
+    @DisplayName("Создание пользователя без password")
+    @Description("Нельзя создать пользователя, если не заполнен password")
+    public void cantCreateUserWithoutPassword() {
         User userWithoutPassword = UserData.getUserWithoutPassword();
         authClient.register(userWithoutPassword)
                 .then()
                 .statusCode(SC_FORBIDDEN)
                 .body("success", equalTo(false))
                 .body("message", equalTo("Email, password and name are required fields"));
+    }
 
-        // Тест без name
+    @Test
+    @DisplayName("Создание пользователя без name")
+    @Description("Нельзя создать пользователя, если не заполнено name")
+    public void cantCreateUserWithoutName() {
         User userWithoutName = UserData.getUserWithoutName();
         authClient.register(userWithoutName)
                 .then()

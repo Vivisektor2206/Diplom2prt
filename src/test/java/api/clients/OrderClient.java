@@ -2,13 +2,15 @@ package api.clients;
 
 import api.ApiClient;
 import model.Order;
-import io.restassured.response.*;
+import io.restassured.response.Response;
+import io.qameta.allure.Step;
 
 import static io.restassured.RestAssured.given;
 
 public class OrderClient extends ApiClient {
     private static final String CREATE_ORDER_ENDPOINT = "/api/orders";
 
+    @Step("Создание заказа с авторизацией")
     public Response createOrder(Order order, String accessToken) {
         return given()
                 .log().all()
@@ -22,8 +24,8 @@ public class OrderClient extends ApiClient {
                 .extract().response();
     }
 
+    @Step("Создание заказа без авторизации")
     public Response createOrderWithoutAuth(Order order) {
-
-   return post(CREATE_ORDER_ENDPOINT, order);
+        return post(CREATE_ORDER_ENDPOINT, order);
     }
 }

@@ -1,10 +1,8 @@
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-.kotlin
+# Allow allure-results inside target — MUST be before target/
+!target/allure-results/
+!target/allure-results/**
 
-### IntelliJ IDEA ###
+# IntelliJ IDEA
 .idea/
 .idea/modules.xml
 .idea/jarRepositories.xml
@@ -14,27 +12,28 @@ target/
 *.iml
 *.ipr
 
-###Allure ###
+# Allure
 .allure/
 
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
 
-# Allure results (source data)
-target/allure-results/
-build/allure-results/
-allure-results/
+# Allow allure-results inside target, ignore everything else in target
 
 # Allure report — ignore everything except index.html
 allure-report/*
 !allure-report/index.html
-
 
 # Temporary Allure files
 allure-report/history/
 allure-report/*.tmp
 allure-report/tmp/
 
-
-### Eclipse ###
+# Eclipse
 .apt_generated
 .classpath
 .factorypath
@@ -43,7 +42,7 @@ allure-report/tmp/
 .springBeans
 .sts4-cache
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -53,8 +52,8 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+# VS Code
 .vscode/
 
-### Mac OS ###
+# Mac OS
 .DS_Store

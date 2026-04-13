@@ -1,13 +1,15 @@
 package api;
 
 import io.restassured.response.Response;
+import io.qameta.allure.Step;
 import static io.restassured.RestAssured.given;
 
 public class ApiClient {
-    protected static final String BASE_URL = "https://stellarburgers.education-services.ru"; // Исправлено: https://
+    protected static final String BASE_URL = "https://stellarburgers.education-services.ru";
 
+    @Step("Отправка POST‑запроса ")
     public Response post(String endpoint, Object requestBody) {
-        return given() // Исправлено: убрано RestAssured.
+        return given()
                 .log().all()
                 .header("Content-Type", "application/json")
                 .body(requestBody)
@@ -18,9 +20,10 @@ public class ApiClient {
                 .extract().response();
     }
 
+    @Step("Отправка GET‑запроса с токеном авторизации")
     public Response get(String endpoint, String token) {
         if (token != null) {
-            return given() // Исправлено: убрано RestAssured
+            return given()
                     .log().all()
                     .header("Authorization", token)
                     .when()
@@ -29,7 +32,7 @@ public class ApiClient {
                     .log().ifError()
                     .extract().response();
         } else {
-            return given() // Исправлено: убрано RestAssured
+            return given()
                     .log().all()
                     .when()
                     .get(BASE_URL + endpoint)
