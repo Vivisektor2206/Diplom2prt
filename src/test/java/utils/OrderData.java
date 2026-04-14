@@ -28,6 +28,6 @@ public class OrderData {
 
     @Step("Создание заказа с невалидными ингредиентами")
     public static Order getOrderWithInvalidIngredients() {
-        return new Order(Arrays.asList(INVALID_INGREDIENT));
+        return new Order(List.of(INVALID_INGREDIENT));
     }
 }
